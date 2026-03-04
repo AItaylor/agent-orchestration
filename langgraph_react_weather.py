@@ -8,7 +8,7 @@ load_dotenv()
 
 from langchain_xai import ChatXAI
 from langchain_tavily import TavilySearch
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 from langgraph.checkpoint.memory import MemorySaver
 
 # LLM and tools
@@ -17,7 +17,7 @@ tools = [TavilySearch(max_results=3)]
 
 # Create ReAct agent with memory
 memory = MemorySaver()
-agent = create_react_agent(llm, tools, checkpointer=memory)
+agent = create_agent(llm, tools, checkpointer=memory)
 
 # Thread ID for persistence
 config = {"configurable": {"thread_id": "weather-test"}}
